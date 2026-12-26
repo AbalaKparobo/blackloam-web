@@ -1,0 +1,26 @@
+---
+import { smallMarkSvg } from "@blackloam/brand/marks";
+import { company } from "../content/site";
+const path = Astro.url.pathname.replace(/\.html$/, "");
+const links = [
+  { href: "/log", label: "Farm log" },
+  { href: "/reports", label: "Reports" },
+];
+const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
+---
+<header class="wrap bar">
+  <a class="brand" href="/" aria-label="Blackloam Farms, home"><Fragment set:html={smallMarkSvg()} /><span>BLACKLOAM</span></a>
+  <nav aria-label="Main">
+    {links.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
+    <a href={`mailto:${company.email}`}>Buy from us</a>
+  </nav>
+</header>
+
+<style>
+  .bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 1.25rem; }
+  a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .brand { gap: 0.75rem; }
+  .brand span { font-size: 1.3125rem; font-weight: 850; font-stretch: 125%; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-size: 1rem; font-weight: 600; }
+  a:hover, a[aria-current] { text-decoration: underline; }
+</style>

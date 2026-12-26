@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import FieldArt from "../components/FieldArt.astro";
+import PlotsColour from "../components/PlotsColour.astro";
+import StatusTable from "../components/StatusTable.astro";
+import { company } from "../content/site";
+import { farmState, latestEntry } from "../lib/farm";
+import { dayNumber, formatDay } from "../lib/dates";
+
+const farm = await farmState();
+const latest = await latestEntry();
+const day = dayNumber(latest.data.date, farm.unit.startDate);
+---
+<Base ownHeader>
+  <section class="hero">
+    <FieldArt />
+    <div class="over">
+      <Header />
+      <div class="wrap">
+        <h1>Watch<br />us grow.</h1>
+        <p class="lead">A pepper farm in Asaba that shows its books. What we plant, what we lose and what we earn, good month or bad.</p>
+        <a class="button" href="/log">See the farm today</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap today">
+      <div>
+        <h2>Day {day}. {farm.headline}</h2>
+        <p class="intro">{farm.intro}</p>
+        <p class="updated">Updated {formatDay(latest.data.date)}</p>
+      </div>
+      <StatusTable rows={farm.today} />
+    </div>
+  </section>
+
+  <section class="band plots">
+    <div class="wrap two">
+      <PlotsColour />
+      <div>
+        <h2>This is plot one.</h2>
+        <p class="intro">Our logo is a map of the farm we're building. Two plots are still open.</p>
+        <ul>
+          <li style="--c: var(--bl-habanero)"><strong>Habanero.</strong> In the nursery now.</li>
+          <li style="--c: var(--bl-yolk)"><strong>Eggs.</strong> The pen is going up.</li>
+          <li style="--c: #3fa9d6"><strong>Catfish.</strong> Planned, not started.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band buy">
+    <div class="wrap row">
+      <div>
+        <h2>Buying habanero in volume?</h2>
+        <p class="intro">Tell us how much you need and where. We'll give you a harvest date once the seedlings are in the field, not before.</p>
+      </div>
+      <a class="button" href={`mailto:${company.email}`}>Email {company.email}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: 45rem; overflow: hidden; background: var(--bl-sky); }
+  .hero :global(.field) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .over { position: relative; }
+  .hero h1 { margin-top: 1.5rem; }
+  .lead { max-width: 28rem; margin-block: 1.5rem 1.75rem; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
+  /* Small screens: text on plain sky, the field underneath it. */
+  @media (max-width: 60rem) {
+    .hero { display: flex; flex-direction: column-reverse; min-height: 0; background: #a9ddf3; }
+    .hero :global(.field) { position: static; height: auto; aspect-ratio: 4 / 3; margin-top: 1rem; }
+  }
+  .today, .two { display: grid; gap: 3rem 4.5rem; }
+  @media (min-width: 60rem) {
+    .today { grid-template-columns: 1fr 2fr; }
+    .two { grid-template-columns: minmax(0, 30rem) 1fr; align-items: center; }
+  }
+  .intro { max-width: 34rem; margin-top: 1.25rem; font-size: 1.125rem; }
+  .updated { margin-top: 1.5rem; color: var(--bl-ink-muted); font-size: 1rem; }
+  .two :global(svg) { width: 100%; max-width: 30rem; }
+  .plots { background: var(--bl-leaf); color: var(--bl-white); }
+  ul { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+  li { position: relative; padding-left: 2.5rem; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.05em; width: 1.5rem; height: 1.5rem; background: var(--c); }
+  .buy { background: var(--bl-yolk); }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+</style>

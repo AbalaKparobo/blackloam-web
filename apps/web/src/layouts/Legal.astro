@@ -1,0 +1,21 @@
+---
+import Base from "./Base.astro";
+import { company } from "../content/site";
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<Base title={`${title} | ${company.shortName}`} description={description}>
+  <div class="top"><div class="wrap"><h1>{title}</h1><p>Last updated {company.policyUpdated}</p></div></div>
+  <article class="wrap body"><slot /></article>
+</Base>
+<style>
+  .top { background: var(--bl-sky); padding-block: 1.5rem 3rem; }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+  .top p { margin-top: 1rem; }
+  .body { padding-block: 1rem 5rem; }
+  .body :global(> *) { max-width: var(--bl-measure); }
+  .body :global(h2) { font-size: 1.4rem; font-stretch: 100%; font-weight: 800; margin-top: 2.25rem; }
+  .body :global(p), .body :global(ul) { margin-block: 0.9rem 0; }
+  .body :global(ul) { padding-left: 1.2rem; }
+  .body :global(li + li) { margin-top: 0.4rem; }
+</style>

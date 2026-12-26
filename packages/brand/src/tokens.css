@@ -1,0 +1,33 @@
+/* Blackloam brand tokens, "Daylight" (26 Dec 2026).
+   One source for every app: website, farmer app, naija.farm. */
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  /* Colour: daylight leads. Loam is for text, buttons and the footer. */
+  --bl-white: #ffffff;
+  --bl-sky: #bfe6f5;
+  --bl-leaf: #1c5a32;
+  --bl-leaf-bright: #8cc152;
+  --bl-yolk: #ffc93c;
+  --bl-habanero: #e5481b;
+  --bl-loam: #15120f;
+  --bl-bone: #eee8dd;
+  --bl-clay: #e3dacb;
+  --bl-line: #d9d5cc;
+  --bl-ink-muted: #4f4a43;
+
+  /* Status labels, always shown with the word */
+  --bl-ok: #cdebc0;
+  --bl-next: #d6eef7;
+  --bl-late: #ffd0bf;
+  --bl-wait: #ffe59a;
+  --bl-idle: #e9e6df;
+
+  /* Type */
+  --bl-font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+
+  /* Space */
+  --bl-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --bl-section: clamp(3.5rem, 7vw, 5rem);
+  --bl-measure: 62ch;
+}

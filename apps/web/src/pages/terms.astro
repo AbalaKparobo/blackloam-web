@@ -1,0 +1,19 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company } from "../content/site";
+---
+<Legal title="Terms of use" description={`Terms for using the ${company.legalName} website.`}>
+  <p>These terms apply to blackloam.org, run by {company.legalName}, RC {company.rcNumber}. By using this site you agree to them.</p>
+  <h2>Information on this site</h2>
+  <p>We describe our farm and plans as accurately as we can. Figures such as seed numbers and targets reflect the current season and may change. Nothing on this site is an offer to sell or a contract.</p>
+  <h2>Our brand and content</h2>
+  <p>The Blackloam name, the Plots mark and the content of this site belong to {company.legalName}. Please ask before using them.</p>
+  <h2>Links</h2>
+  <p>Where we link to other sites, we are not responsible for their content.</p>
+  <h2>Liability</h2>
+  <p>We provide this site as it is. To the extent the law allows, we are not liable for losses from using it.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the Federal Republic of Nigeria.</p>
+  <h2>Contact</h2>
+  <p>Email <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
+</Legal>

@@ -1,0 +1,46 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company } from "../content/site";
+---
+<Legal title="Privacy policy" description={`How ${company.legalName} collects, uses and protects personal data.`}>
+  <p>{company.legalName} ("Blackloam", "we") runs a farm in {company.location}, Nigeria. This policy explains what personal data we collect through this website and through our WhatsApp farm assistant, why we collect it, and the choices you have. We process personal data in line with the Nigeria Data Protection Act 2023.</p>
+  <h2>Who this covers</h2>
+  <ul>
+    <li>Visitors to blackloam.org.</li>
+    <li>Blackloam staff who use our WhatsApp farm assistant at work.</li>
+    <li>Anyone who emails or messages us.</li>
+  </ul>
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Website:</strong> this site sets no cookies and runs no analytics or advertising trackers. Our hosting provider keeps standard server logs (such as IP address and pages requested) for security.</li>
+    <li><strong>WhatsApp farm assistant:</strong> staff names and WhatsApp numbers, and the messages, photos and voice notes they send to our farm number, together with the farm records created from them (tasks, counts, plant-health notes).</li>
+    <li><strong>Email and messages:</strong> your name, contact details and whatever you choose to tell us.</li>
+  </ul>
+  <h2>How we use it</h2>
+  <ul>
+    <li>To run daily farm operations: sending task briefs and reminders, checking plant health from photos, and keeping farm records.</li>
+    <li>To reply to enquiries from buyers, suppliers and partners.</li>
+    <li>To keep our systems secure.</li>
+  </ul>
+  <p>We do not sell personal data or use it for advertising.</p>
+  <h2>Farm photos we publish</h2>
+  <p>We publish photos of the farm on this site. We remove location data first, and we never show anyone's face without their consent.</p>
+  <h2>Who processes it for us</h2>
+  <p>We use service providers who process data only to provide their service to us:</p>
+  <ul>
+    <li>Meta Platforms (WhatsApp Business Platform), to send and receive messages.</li>
+    <li>Anthropic, to analyse messages and photos sent to the farm assistant.</li>
+    <li>Our cloud hosting, database and file storage providers.</li>
+  </ul>
+  <p>Some of these providers store data outside Nigeria. Where they do, we rely on their contractual and security commitments.</p>
+  <h2>How long we keep it</h2>
+  <p>Farm records are kept for as long as we need them to run the farm and meet legal and accounting duties. Messages and photos from the farm assistant are kept with the farm records they support. Enquiries are kept for up to two years after our last contact.</p>
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete your personal data, or object to how we use it. See <a href="/data-deletion">how to request deletion</a>, or email <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>. We reply within 30 days. You can also complain to the Nigeria Data Protection Commission.</p>
+  <h2>Security</h2>
+  <p>Data is sent over encrypted connections and stored with access limited to the people who run the farm systems.</p>
+  <h2>Changes</h2>
+  <p>We will update this page when our practices change and show the new date at the top.</p>
+  <h2>Contact</h2>
+  <p>{company.legalName}, RC {company.rcNumber}, {company.address}. Email <a href={`mailto:${company.privacyEmail}`}>{company.privacyEmail}</a>.</p>
+</Legal>

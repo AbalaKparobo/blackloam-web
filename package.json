@@ -1,0 +1,13 @@
+{
+  "name": "blackloam",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "turbo run dev --filter=@blackloam/web",
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "placeholders": "node scripts/placeholders.mjs"
+  },
+  "devDependencies": { "turbo": "^2.11.17" }
+}

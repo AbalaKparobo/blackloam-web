@@ -1,0 +1,16 @@
+{
+  "name": "@blackloam/brand",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./marks": {
+      "types": "./src/marks.d.ts",
+      "default": "./src/marks.js"
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.0"
+  }
+}

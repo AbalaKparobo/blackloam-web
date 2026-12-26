@@ -1,0 +1,20 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { company } from "../content/site";
+---
+<Legal title="Data deletion" description={`How to ask ${company.legalName} to delete your personal data.`}>
+  <p>You can ask us to delete the personal data we hold about you, including messages, photos and voice notes sent to our WhatsApp farm assistant.</p>
+  <h2>How to ask</h2>
+  <ul>
+    <li>Email <a href={`mailto:${company.privacyEmail}?subject=Data%20deletion%20request`}>{company.privacyEmail}</a> with the subject "Data deletion request".</li>
+    <li>Include the WhatsApp number or email address the data is linked to.</li>
+  </ul>
+  <h2>What happens next</h2>
+  <ul>
+    <li>We confirm we have received your request within 5 working days.</li>
+    <li>We delete your data within 30 days and tell you when it is done.</li>
+    <li>We may keep farm totals that no longer identify you, and records the law requires us to keep, such as payment records. We will tell you if this applies.</li>
+  </ul>
+  <h2>Contact</h2>
+  <p>{company.legalName}, {company.address}.</p>
+</Legal>
