@@ -4,11 +4,12 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { company } from "../content/site";
 
-interface Props { title?: string; description?: string; headerColour?: string; ownHeader?: boolean }
+interface Props { title?: string; description?: string; headerColour?: string; headerHeart?: string; ownHeader?: boolean }
 const {
   title = "Watch us grow | Blackloam Farms",
   description = "Blackloam is a pepper farm in Asaba, Delta State, that shows its books: what we plant, what we lose and what we earn.",
   headerColour = "var(--bl-sky)",
+  headerHeart,
   ownHeader = false,
 } = Astro.props;
 const metaVerification = import.meta.env.PUBLIC_META_DOMAIN_VERIFICATION;
@@ -35,7 +36,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ""), Astro.site)
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {!ownHeader && <div style={`background: ${headerColour}`}><Header /></div>}
+    {!ownHeader && <div style={`background: ${headerColour}`}><Header heart={headerHeart} /></div>}
     <main id="main"><slot /></main>
     <Footer />
   </body>
@@ -58,4 +59,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ""), Astro.site)
   .button:hover { background: var(--bl-leaf); color: var(--bl-white); }
   .skip { position: absolute; left: 1rem; top: -5rem; z-index: 10; background: var(--bl-white); padding: 0.75rem 1rem; font-weight: 700; }
   .skip:focus { top: 1rem; }
+  .tag { display: inline-block; padding: 0.3rem 0.65rem; border-radius: 4px; font-size: 0.9375rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+  /* Hidden from sight, kept for screen readers. */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>

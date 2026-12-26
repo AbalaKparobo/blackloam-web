@@ -43,9 +43,7 @@ const day = dayNumber(latest.data.date, farm.unit.startDate);
         <h2>This is plot one.</h2>
         <p class="intro">Our logo is a map of the farm we're building. Two plots are still open.</p>
         <ul>
-          <li style="--c: var(--bl-habanero)"><strong>Habanero.</strong> In the nursery now.</li>
-          <li style="--c: var(--bl-yolk)"><strong>Eggs.</strong> The pen is going up.</li>
-          <li style="--c: #3fa9d6"><strong>Catfish.</strong> Planned, not started.</li>
+          {farm.plots.map((p) => <li style={`--c: var(--bl-${p.colour})`}><strong>{p.name}.</strong> {p.note}</li>)}
         </ul>
       </div>
     </div>
@@ -70,7 +68,7 @@ const day = dayNumber(latest.data.date, farm.unit.startDate);
   .lead { max-width: 28rem; margin-block: 1.5rem 1.75rem; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
   /* Small screens: text on plain sky, the field underneath it. */
   @media (max-width: 60rem) {
-    .hero { display: flex; flex-direction: column-reverse; min-height: 0; background: #a9ddf3; }
+    .hero { display: flex; flex-direction: column-reverse; min-height: 0; background: var(--bl-sky-deep); }
     .hero :global(.field) { position: static; height: auto; aspect-ratio: 4 / 3; margin-top: 1rem; }
   }
   .today, .two { display: grid; gap: 3rem 4.5rem; }

@@ -24,9 +24,8 @@ const { rows } = Astro.props;
   thead th { padding: 0 0.75rem 0.75rem 0; border-bottom: 3px solid var(--bl-loam); }
   tbody th, td { padding: 1rem 0.75rem 1rem 0; border-bottom: 1px solid var(--bl-line); }
   tr:last-child > * { border-bottom: 0; }
-  .tag { display: inline-block; padding: 0.3rem 0.65rem; border-radius: 4px; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
   /* Phones: each row becomes a block, so no value is cut off. */
-  @media (max-width: 43.75rem) {
+  @media screen and (max-width: 43.75rem) {
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; padding-block: 1rem; border-bottom: 1px solid var(--bl-line); }
     tbody tr:first-child { border-top: 3px solid var(--bl-loam); }

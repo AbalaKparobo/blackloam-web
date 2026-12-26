@@ -17,6 +17,11 @@
       { "what": "Layer pen", "where": "Under construction", "status": "building" },
       { "what": "Money earned", "where": "₦0. Nothing harvested yet", "status": "not-started" }
     ],
+    "plots": [
+      { "name": "Habanero", "note": "In the nursery now.", "colour": "habanero" },
+      { "name": "Eggs", "note": "The pen is going up.", "colour": "yolk" },
+      { "name": "Catfish", "note": "Planned, not started.", "colour": "water" }
+    ],
     "openProblems": [
       { "id": "soil-test", "title": "Soil test result", "note": "The lab hasn't sent it. It decides how we feed the field.", "since": "2026-11-22" },
       { "id": "manure", "title": "Manure for the field", "note": "Not bought yet. The beds need it before planting out.", "since": "2026-12-21" }

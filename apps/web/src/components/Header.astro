@@ -1,6 +1,8 @@
 ---
 import { smallMarkSvg } from "@blackloam/brand/marks";
 import { company } from "../content/site";
+interface Props { heart?: string }
+const { heart } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, "");
 const links = [
   { href: "/log", label: "Farm log" },
@@ -9,7 +11,7 @@ const links = [
 const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 ---
 <header class="wrap bar">
-  <a class="brand" href="/" aria-label="Blackloam Farms, home"><Fragment set:html={smallMarkSvg()} /><span>BLACKLOAM</span></a>
+  <a class="brand" href="/" aria-label="Blackloam Farms, home"><Fragment set:html={smallMarkSvg({ heart })} /><span>BLACKLOAM</span></a>
   <nav aria-label="Main">
     {links.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
     <a href={`mailto:${company.email}`}>Buy from us</a>
@@ -22,5 +24,7 @@ const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "
   .brand { gap: 0.75rem; }
   .brand span { font-size: 1.3125rem; font-weight: 850; font-stretch: 125%; }
   nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-size: 1rem; font-weight: 600; }
+  /* Loam keeps enough contrast on every header colour; leaf doesn't on habanero. */
+  a:hover { color: var(--bl-loam); }
   a:hover, a[aria-current] { text-decoration: underline; }
 </style>

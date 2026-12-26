@@ -1,0 +1,8 @@
+---
+// Drafts only ever render in `pnpm dev`; this label makes that obvious.
+interface Props { status: string }
+---
+{Astro.props.status === "draft" && <span class="tag">Draft</span>}
+<style>
+  .tag { background: var(--bl-loam); color: var(--bl-white); }
+</style>

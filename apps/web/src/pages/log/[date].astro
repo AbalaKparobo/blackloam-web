@@ -1,0 +1,54 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import Base from "../../layouts/Base.astro";
+import Draft from "../../components/Draft.astro";
+import LogEntry from "../../components/LogEntry.astro";
+import { entryDay, farmState, logEntries } from "../../lib/farm";
+import { formatDay } from "../../lib/dates";
+
+export async function getStaticPaths() {
+  const entries = await logEntries(); // newest first
+  return entries.map((entry, i) => ({
+    params: { date: entry.data.date },
+    props: { entry, previous: entries[i + 1], next: entries[i - 1] },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry, previous, next } = Astro.props;
+const { date, title, status } = entry.data;
+const day = entryDay(entry, await farmState());
+const when = formatDay(date);
+---
+<Base title={`${title}, ${when} | Blackloam Farms`} description={`Blackloam farm log for ${when}: ${title}.`}>
+  <article>
+    <div class="top">
+      <div class="wrap">
+        <p class="when">{day !== undefined && `Day ${day}, `}<time datetime={date}>{when}</time> <Draft status={status} /></p>
+        <h1>{title}</h1>
+      </div>
+    </div>
+    <div class="wrap body"><LogEntry entry={entry} eager /></div>
+  </article>
+  <nav class="wrap" aria-label="Log entries">
+    {previous && <a href={`/log/${previous.data.date}`} rel="prev"><span>Previous</span><strong>{previous.data.title}</strong></a>}
+    {next && <a class="next" href={`/log/${next.data.date}`} rel="next"><span>Next</span><strong>{next.data.title}</strong></a>}
+    <a class="all" href="/log">All of the farm log</a>
+  </nav>
+</Base>
+
+<style>
+  .top { background: var(--bl-sky); padding-block: 2.25rem 3.5rem; }
+  .when { font-size: 1.25rem; font-weight: 700; }
+  h1 { margin-top: 0.75rem; max-width: 62rem; font-size: clamp(2.25rem, 6vw, 4.5rem); overflow-wrap: break-word; }
+  .body { padding-block: 3rem; font-size: 1.25rem; }
+  .body > :global(*) { max-width: 44rem; }
+  nav { display: grid; gap: 1rem 2rem; padding-block: 0 4.5rem; }
+  nav a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding-top: 1rem; border-top: 3px solid var(--bl-loam); text-decoration: none; }
+  nav a:hover strong, .all { text-decoration: underline; }
+  .all { border: 0; padding: 0; }
+  @media (min-width: 40rem) {
+    nav { grid-template-columns: 1fr 1fr; }
+    .next { grid-column: 2; text-align: right; }
+    .all { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import { formatDay } from "../lib/dates";
+interface Props { items: { title: string; note: string; since: string; fixedOn?: string | undefined }[] }
+const open = Astro.props.items.filter((p) => !p.fixedOn);
+---
+{open.length > 0 && (
+  <aside aria-labelledby="owe">
+    <h2 id="owe">What we still owe you</h2>
+    <p>Open problems that could affect the crop, listed until we fix them.</p>
+    <ul>
+      {open.map((p) => <li><strong>{p.title}</strong><br />{p.note}<br />Open since <time datetime={p.since}>{formatDay(p.since)}</time></li>)}
+    </ul>
+  </aside>
+)}
+<style>
+  aside { background: var(--bl-yolk); padding: 2rem; }
+  h2 { font-size: 1.75rem; font-stretch: 112%; line-height: 1.08; }
+  p { margin-top: 0.75rem; }
+  ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+</style>

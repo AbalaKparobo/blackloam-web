@@ -1,0 +1,15 @@
+---
+interface Props { items: { name: string; when: string; done: boolean }[] }
+const { items } = Astro.props;
+---
+<ol>
+  {items.map((m) => (
+    <li class:list={{ done: m.done }}><strong>{m.name}</strong><span class="sr">{m.done ? " (done)" : " (still to come)"}</span><br />{m.when}</li>
+  ))}
+</ol>
+<style>
+  ol { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 1.5rem; }
+  li { border-top: 10px solid var(--bl-white); padding-top: 0.875rem; }
+  li.done { border-top-color: var(--bl-habanero); }
+  strong { font-size: 1.25rem; }
+</style>

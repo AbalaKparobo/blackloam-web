@@ -3,7 +3,7 @@
 Following `docs/build/WEBSITE-GUIDE.md`. Branch `daylight-site`. Nothing pushed.
 
 - [x] 1. Check the start: install, check and build all passed with no fixes needed.
-- [ ] 2. Log
+- [x] 2. Log: `/log`, `/log/YYYY-MM-DD`, open problems, quiet farm notice.
 - [ ] 3. Reports and papers
 - [ ] 4. Commands and checks
 - [ ] 5. Finish: RSS, sitemap, share images, tests, documents

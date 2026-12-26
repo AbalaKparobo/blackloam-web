@@ -1,4 +1,5 @@
-import { getCollection, getEntry } from "astro:content";
+import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { dayNumber } from "./dates";
 
 /** Published log entries, newest first. Drafts show only in `pnpm dev`. */
 export async function logEntries() {
@@ -17,4 +18,13 @@ export async function farmState() {
   const farm = await getEntry("farm", "blackloam");
   if (!farm) throw new Error("src/content/farm.json is missing its 'blackloam' entry.");
   return farm.data;
+}
+
+type FarmState = Awaited<ReturnType<typeof farmState>>;
+
+/** Day number for an entry page: only for the current unit, on or after its start date. */
+export function entryDay(entry: CollectionEntry<"log">, farm: FarmState): number | undefined {
+  const { unit, date } = entry.data;
+  if (unit !== farm.unit.id || date < farm.unit.startDate) return undefined;
+  return dayNumber(date, farm.unit.startDate);
 }

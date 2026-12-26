@@ -11,6 +11,9 @@
   --bl-yolk: #ffc93c;
   --bl-habanero: #e5481b;
   --bl-loam: #15120f;
+  /* Illustration colours that also appear in layout */
+  --bl-sky-deep: #a9ddf3;
+  --bl-water: #3fa9d6;
   --bl-bone: #eee8dd;
   --bl-clay: #e3dacb;
   --bl-line: #d9d5cc;
@@ -22,6 +25,8 @@
   --bl-late: #ffd0bf;
   --bl-wait: #ffe59a;
   --bl-idle: #e9e6df;
+  /* Report results use yellow for late (--bl-wait) and red for missed */
+  --bl-missed: #ffd0bf;
 
   /* Type */
   --bl-font: "Archivo Variable", "Archivo", system-ui, sans-serif;

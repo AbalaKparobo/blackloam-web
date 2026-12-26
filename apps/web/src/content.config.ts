@@ -6,7 +6,7 @@ import { z } from "astro/zod";
 
 /** Calendar date in Lagos, YYYY-MM-DD. Kept as text so time zones can't shift it. */
 const day = z
-  .string()
+  .string("Use YYYY-MM-DD, in quotes")
   .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD, in quotes")
   .refine((v) => {
     const d = new Date(`${v}T00:00:00Z`);
@@ -99,7 +99,7 @@ const papers = defineCollection({
       number: z.string().regex(/^\d{2}$/),
       question: z.string().min(10),
       summary: z.string().min(20),
-      // waiting: shown as a card only. published: gets its own page and PDF.
+      // waiting: shown as a card only. published: gets its own page.
       status: z.enum(["draft", "waiting", "published"]),
       publishedOn: day.optional(),
     })
@@ -119,6 +119,8 @@ const farm = defineCollection({
       today: z.array(
         z.object({ what: z.string(), where: z.string(), status: z.enum(["sown", "next", "late", "building", "not-started", "done"]) }).strict(),
       ),
+      // What each plot in the mark stands for. `colour` is a brand token name.
+      plots: z.array(z.object({ name: z.string(), note: z.string(), colour: z.enum(["habanero", "yolk", "water"]) }).strict()),
       openProblems: z.array(z.object({ id: z.string(), title: z.string(), note: z.string(), since: day, fixedOn: day.optional() }).strict()),
     })
     .strict(),

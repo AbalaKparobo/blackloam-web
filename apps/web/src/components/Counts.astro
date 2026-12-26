@@ -1,0 +1,30 @@
+---
+// Seed and plant counts for one entry. A column shows only if some variety has that number.
+interface Count { variety: string; sown?: number | undefined; emerged?: number | undefined; lost?: number | undefined; healthy?: number | undefined }
+interface Props { counts: Count[] }
+const { counts } = Astro.props;
+const all = [["sown", "Sown"], ["emerged", "Came up"], ["lost", "Lost"], ["healthy", "Healthy"]] as const;
+const columns = all.filter(([key]) => counts.some((c) => c[key] !== undefined));
+const show = (n?: number) => (n === undefined ? "Not counted" : n.toLocaleString("en-GB"));
+---
+{counts.length > 0 && (
+  <table>
+    <thead><tr><th scope="col">Variety</th>{columns.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
+    <tbody>
+      {counts.map((c) => (
+        <tr><th scope="row">{c.variety}</th>{columns.map(([key, label]) => <td data-label={label}>{show(c[key])}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+)}
+<style>
+  table { width: 100%; margin-top: 1.25rem; border-collapse: collapse; text-align: left; }
+  thead th { padding: 0 0.75rem 0.5rem 0; border-bottom: 3px solid var(--bl-loam); }
+  tbody th, td { padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--bl-line); }
+  @media screen and (max-width: 43.75rem) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr { display: block; padding-block: 0.75rem; border-bottom: 1px solid var(--bl-line); }
+    tbody th, td { display: block; padding: 0.1rem 0; border: 0; }
+    td::before { content: attr(data-label) ": "; font-weight: 600; }
+  }
+</style>

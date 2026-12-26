@@ -1,0 +1,21 @@
+---
+// The words, counts and photo of one entry. Used on /log and on the entry's own page.
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import Counts from "./Counts.astro";
+interface Props { entry: CollectionEntry<"log">; eager?: boolean }
+const { entry, eager = false } = Astro.props;
+const { Content } = await render(entry);
+const { photo, counts } = entry.data;
+---
+<div class="text"><Content /></div>
+<Counts counts={counts} />
+{photo && (
+  <Image src={photo.src} alt={photo.alt} widths={[480, 800, 1200, 1600].filter((w) => w < photo.src.width).concat(Math.min(photo.src.width, 2000))}
+    sizes="(max-width: 48rem) 100vw, 44rem" loading={eager ? "eager" : "lazy"} />
+)}
+<style>
+  .text :global(p) { margin-top: 0.5rem; }
+  .text { max-width: var(--bl-measure); overflow-wrap: anywhere; }
+  img { margin-top: 1.125rem; width: 100%; height: auto; }
+</style>
