@@ -2,12 +2,22 @@
   "name": "blackloam",
   "private": true,
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "turbo run dev --filter=@blackloam/web",
     "build": "turbo run build",
     "check": "turbo run check",
-    "placeholders": "node scripts/placeholders.mjs"
+    "placeholders": "node scripts/placeholders.mjs",
+    "log:new": "node apps/web/tools/log-new.mjs",
+    "photo:add": "node apps/web/tools/photo-add.mjs",
+    "report:pdf": "node apps/web/tools/report-pdf.mjs",
+    "check:published": "node apps/web/tools/check-published.mjs",
+    "test": "pnpm --filter @blackloam/web run test",
+    "verify": "pnpm check && pnpm build && pnpm test && pnpm check:published"
   },
-  "devDependencies": { "turbo": "^2.11.17" }
+  "devDependencies": {
+    "turbo": "^2.11.17"
+  }
 }

@@ -21,3 +21,15 @@ Choices made while building, and why. Newest phase last.
 - **Corrections** use the dark strip from the design, sitting directly on the footer so it reads as part of it.
 - **Blank amounts on a draft** say "Not filled in yet". They can only appear in `pnpm dev`.
 - **No PDF for field papers.** The guide lists PDFs for reports only. A comment in `content.config.ts` said otherwise, so it's corrected. Papers print cleanly from the browser.
+
+## Phase 4: commands and checks
+- **The build checks are an Astro integration** (`apps/web/tools/integration.mjs`), so no build can skip them, including a plain `astro build` and Cloudflare's.
+- **`report:pdf` prints from the dev server.** A build refuses a published report until its PDF exists, so building first would need a way around that check. The page is served to the browser under `https://blackloam.org`, so links in the PDF are real.
+- **`report:pdf` refuses a published report while the address placeholder is still there.** Otherwise the marker would stay in the public PDF after the address was fixed.
+- **PDF hashes are in `apps/web/report-pdfs.json`,** for both the report file and the PDF. A swapped PDF, or one with no published report, also fails the build.
+- **Extra checks beyond the guide:** two reports for one month, a published entry with no words, stray files in the content folders, future dates in `farm.json`, `money.asOf` and corrections, and XMP and IPTC data as well as EXIF. Images in `public/` are checked too.
+- **`money.asOf` can't be in the future.** Report 001 says 31 December, so it can't be published before then.
+- **`check:published` also refuses** deleting a public report, returning it to draft, or changing an old correction. It compares with the local copy of `origin/main`, so run `git fetch` first.
+- **`photo:add` never overwrites,** and refuses an original that's inside the repo.
+- **Turborepo no longer caches builds.** Restoring a cached build can leave pages from an earlier build in `dist/`. A build takes about a second.
+- **Browser:** Playwright's Chromium if installed, otherwise the computer's Chrome. Cloudflare needs neither.

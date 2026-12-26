@@ -62,7 +62,8 @@ const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ""), Astro.site)
   .tag { display: inline-block; padding: 0.3rem 0.65rem; border-radius: 4px; font-size: 0.9375rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
   @page { size: A4; margin: 14mm 12mm; }
   @media print {
-    body { font-size: 10.5pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    html { font-size: 9.5pt; }
+    body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     header nav, footer nav, .skip { display: none !important; }
     h2 { font-size: 17pt; break-after: avoid; }
   }
