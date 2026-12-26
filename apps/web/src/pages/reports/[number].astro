@@ -34,7 +34,7 @@ const { Content } = await render(report);
 
   <section class="results">
     <div class="wrap">
-      <h2>What we planned and what happened</h2>
+      <h2 class="inner">What we planned and what happened</h2>
       <ReportResults results={r.results} />
       {report.body?.trim() && <div class="words"><Content /></div>}
     </div>
@@ -43,11 +43,11 @@ const { Content } = await render(report);
   <section class="band">
     <div class="wrap columns">
       <div class="money">
-        <h2>The money</h2>
+        <h2 class="inner">The money</h2>
         <MoneyTable money={r.money} />
       </div>
       <div class="next">
-        <h2>What {monthName(nextMonth(r.month))} must deliver</h2>
+        <h2 class="inner">What {monthName(nextMonth(r.month))} must deliver</h2>
         <ul>{r.next.map((job) => <li>{job}</li>)}</ul>
         <p>We'll mark each one done, late or missed in Report {following}.</p>
       </div>

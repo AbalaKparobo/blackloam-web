@@ -7,7 +7,7 @@ const papers = await paperList();
   <section class="band papers">
     <div class="wrap columns">
       <div>
-        <h2>Field papers</h2>
+        <h2 class="inner">Field papers</h2>
         <p>One question, tested on our own farm. You get the method, the raw counts and what we'd do differently.</p>
       </div>
       <div class="cards">{papers.map((paper) => <PaperCard paper={paper} />)}</div>

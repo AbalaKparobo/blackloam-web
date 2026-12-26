@@ -6,5 +6,7 @@ Following `docs/build/WEBSITE-GUIDE.md`. Branch `daylight-site`. Nothing pushed.
 - [x] 2. Log: `/log`, `/log/YYYY-MM-DD`, open problems, quiet farm notice.
 - [x] 3. Reports and papers: `/reports`, `/reports/001`, `/papers/01`, corrections, print styles.
 - [x] 4. Commands and checks: `log:new`, `photo:add`, `report:pdf`, `check:published`, `verify`, and the build checks in `apps/web/tools`.
-- [ ] 5. Finish: RSS, sitemap, share images, tests, documents
-- [ ] 6. Review at 390, 768 and 1280 px
+- [x] 5. Finish: RSS, sitemap, share images, tests, documents
+- [x] 6. Review at 390, 768 and 1280 px, against `docs/design/`
+
+All phases are done. What's left needs Kparobo: see `HANDOFF.md`.

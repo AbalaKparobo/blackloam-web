@@ -23,7 +23,6 @@ const { rows } = Astro.props;
   table { width: 100%; border-collapse: collapse; text-align: left; }
   thead th { padding: 0 0.75rem 0.75rem 0; border-bottom: 3px solid var(--bl-loam); }
   tbody th, td { padding: 1rem 0.75rem 1rem 0; border-bottom: 1px solid var(--bl-line); }
-  tr:last-child > * { border-bottom: 0; }
   /* Phones: each row becomes a block, so no value is cut off. */
   @media screen and (max-width: 43.75rem) {
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
