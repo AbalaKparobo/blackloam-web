@@ -1,0 +1,30 @@
+{
+  "blackloam": {
+    "updated": "2026-12-26",
+    "unit": { "id": "habanero-1", "name": "Habanero nursery", "startDate": "2026-12-23" },
+    "headline": "The seeds are in.",
+    "intro": "Sown 23 December 2026. First seedlings should show from around 29 December.",
+    "milestones": [
+      { "name": "Sown", "when": "23 December", "done": true },
+      { "name": "First seedlings", "when": "Expected 29 Dec to 2 Jan", "done": false },
+      { "name": "Into the field", "when": "Expected 3 to 6 February", "done": false },
+      { "name": "First harvest", "when": "Date set after planting out", "done": false }
+    ],
+    "today": [
+      { "what": "Habanero seed", "where": "3,000 bought, two varieties", "status": "sown" },
+      { "what": "Seedlings for the field", "where": "Target 2,700, early February", "status": "next" },
+      { "what": "Soil test", "where": "Sampled 22 November, no result yet", "status": "late" },
+      { "what": "Layer pen", "where": "Under construction", "status": "building" },
+      { "what": "Money earned", "where": "₦0. Nothing harvested yet", "status": "not-started" }
+    ],
+    "plots": [
+      { "name": "Habanero", "note": "In the nursery now.", "colour": "habanero" },
+      { "name": "Eggs", "note": "The pen is going up.", "colour": "yolk" },
+      { "name": "Catfish", "note": "Planned, not started.", "colour": "water" }
+    ],
+    "openProblems": [
+      { "id": "soil-test", "title": "Soil test result", "note": "The lab hasn't sent it. It decides how we feed the field.", "since": "2026-11-22" },
+      { "id": "manure", "title": "Manure for the field", "note": "Not bought yet. The beds need it before planting out.", "since": "2026-12-21" }
+    ]
+  }
+}

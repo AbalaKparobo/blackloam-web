@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, test } from "node:test";
-import { repoRoot, webRoot } from "../tools/paths.mjs";
+import { webRoot } from "../tools/paths.mjs";
 import { publishReport } from "./sandbox.mjs";
 
 describe("check:published", () => {
@@ -18,7 +18,7 @@ describe("check:published", () => {
     root = mkdtempSync(join(tmpdir(), "blackloam-git-"));
     const path = join(root, "apps/web/src/content/reports/001.md");
     mkdirSync(dirname(path), { recursive: true });
-    const published = publishReport(readFileSync(join(repoRoot, "apps/web/src/content/reports/001.md"), "utf8"));
+    const published = publishReport(readFileSync(join(webRoot, "tests/starter/reports/001.md"), "utf8"));
     writeFileSync(path, published);
     git("init", "-q");
     git("add", "-A");

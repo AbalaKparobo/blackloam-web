@@ -33,3 +33,14 @@ Choices made while building, and why. Newest phase last.
 - **`photo:add` never overwrites,** and refuses an original that's inside the repo.
 - **Turborepo no longer caches builds.** Restoring a cached build can leave pages from an earlier build in `dist/`. A build takes about a second.
 - **Browser:** Playwright's Chromium if installed, otherwise the computer's Chrome. Cloudflare needs neither.
+
+## Phase 5: finish
+- **RSS is written by hand** in `feed.xml.ts`, about 50 lines, instead of adding a package.
+- **Tests use frozen starter content** (`apps/web/tests/starter`). Otherwise publishing Report 001 or filling in the address would break them.
+- **Tests build throwaway copies** of the repo in the system's temp folder. They never change real content.
+- **`verify` builds before it tests,** because the browser tests check the built site.
+
+## Phase 6: review
+- **The hero grows on very wide screens.** Above about 1,900 px the plant reached up behind the menu.
+- **The status table's heavy header line was missing** because of a CSS rule meant for the last row. Fixed to match the design.
+- **Milestones** go one, two, then four across. The design's rule left one alone on a second row at 768 px.

@@ -31,7 +31,7 @@ const day = dayNumber(last, farm.unit.startDate);
   <section class="band">
     <div class="wrap columns">
       <div class="entries">
-        <h2>What happened</h2>
+        <h2 class="inner">What happened</h2>
         {entries.map((entry) => (
           <article>
             <p class="date"><time datetime={entry.data.date}>{formatDay(entry.data.date)}</time></p>
@@ -48,7 +48,7 @@ const day = dayNumber(last, farm.unit.startDate);
 
   <section class="month">
     <div class="wrap row">
-      <h2>{report ? "The full month, money included" : "Report 001 is being prepared"}</h2>
+      <h2 class="inner">{report ? "The full month, money included" : "Report 001 is being prepared"}</h2>
       {report
         ? <a class="button" href={`/reports/${report.data.number}`}>Read Report {report.data.number}</a>
         : <a class="button" href="/reports">See the reports page</a>}

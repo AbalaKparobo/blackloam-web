@@ -1,5 +1,6 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
+import { getImage } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Draft from "../../components/Draft.astro";
 import LogEntry from "../../components/LogEntry.astro";
@@ -15,11 +16,15 @@ export async function getStaticPaths() {
 }
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { entry, previous, next } = Astro.props;
-const { date, title, status } = entry.data;
+const { date, title, status, photo } = entry.data;
 const day = entryDay(entry, await farmState());
 const when = formatDay(date);
+const share = photo && {
+  src: (await getImage({ src: photo.src, width: 1200, height: 630, fit: "cover", format: "jpeg" })).src,
+  alt: photo.alt,
+};
 ---
-<Base title={`${title}, ${when} | Blackloam Farms`} description={`Blackloam farm log for ${when}: ${title}.`}>
+<Base title={`${title}, ${when} | Blackloam Farms`} description={`Blackloam farm log for ${when}: ${title}.`} share={share}>
   <article>
     <div class="top">
       <div class="wrap">
@@ -44,8 +49,8 @@ const when = formatDay(date);
   .body > :global(*) { max-width: 44rem; }
   nav { display: grid; gap: 1rem 2rem; padding-block: 0 4.5rem; }
   nav a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding-top: 1rem; border-top: 3px solid var(--bl-loam); text-decoration: none; }
-  nav a:hover strong, .all { text-decoration: underline; }
-  .all { border: 0; padding: 0; }
+  nav a:hover strong, nav .all { text-decoration: underline; }
+  nav .all { border: 0; padding: 0; }
   @media (min-width: 40rem) {
     nav { grid-template-columns: 1fr 1fr; }
     .next { grid-column: 2; text-align: right; }

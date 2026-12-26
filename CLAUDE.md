@@ -26,3 +26,10 @@ Never put on the site: the revenue target, aggregation, fundraising plans, staff
 - Company facts live in `apps/web/src/content/site.ts` only. Farm facts live in the content files only.
 - No analytics, cookies or outside scripts. Keep the policy in `apps/web/public/_headers` strict.
 - Never commit `.env` files. Never push unless asked.
+
+## For future sessions
+- How to publish: `README.md`. Why things are the way they are: `DECISIONS.md`. What's missing: `HANDOFF.md`.
+- `pnpm verify` runs everything. Tests are in `apps/web/tests` and use the frozen content in `tests/starter`, so new farm content can't break them. Keep that folder in step with `content.config.ts`.
+- Commands and build checks are in `apps/web/tools`. The checks run as an Astro integration. Never add a way to skip them.
+- Drafts are filtered in `apps/web/src/lib/farm.ts`. Always read collections through it, never with `getCollection` in a page.
+- Never write the placeholder marker in a tool or test. `pnpm placeholders` would list it.
