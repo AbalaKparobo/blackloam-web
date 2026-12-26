@@ -23,7 +23,7 @@ Never put on the site: the revenue target, aggregation, fundraising plans, staff
 
 ## Working rules
 - `pnpm check` and `pnpm build` must pass before any commit. `pnpm placeholders` lists missing values.
-- Company facts live in `apps/web/src/content/site.ts` only. Farm facts live in the content files only.
+- Company facts live in `apps/web/src/content/site.ts` only. Phone numbers and social handles live in `apps/web/src/content/contact.ts` only; `null` hides one, and never add a sample. Farm facts live in the content files only.
 - No analytics, cookies or outside scripts. Keep the policy in `apps/web/public/_headers` strict.
 - Never commit `.env` files. Never push unless asked.
 

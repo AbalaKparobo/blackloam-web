@@ -4,6 +4,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { openBrowser } from "../tools/browser.mjs";
+import { channels } from "../src/content/contact.ts";
+import { socialLinks } from "../src/lib/contact.ts";
 import { webRoot } from "../tools/paths.mjs";
 import { checkAccessibility, checkLayout, inBatches, openPage } from "./browser-checks.mjs";
 import { forbidden, listFiles, pagesOf, readText } from "./dist.mjs";
@@ -12,11 +14,21 @@ import { serve } from "./server.mjs";
 const dist = join(webRoot, "dist");
 assert.ok(existsSync(join(dist, "index.html")), "There's no built site. Run: pnpm build");
 const pages = pagesOf(dist);
+const { whatsapp, phone } = channels;
+/** Links that may leave the site: email, and the channels in contact.ts. */
+const allowed = [/^mailto:/, ...(phone ? [new RegExp(`^tel:\\+${phone}$`)] : []), ...(whatsapp ? [new RegExp(`^https://wa\\.me/${whatsapp}\\?`)] : [])];
+const socials = socialLinks(channels).map((s) => s.href);
 
 describe("files", () => {
   const text = listFiles(dist).filter((f) => /\.(html|xml|txt|js|css|svg)$|^_headers$/.test(f));
   test("nothing from the never-publish list", () => {
-    for (const file of text) for (const pattern of forbidden) assert.doesNotMatch(readText(dist, file), pattern, file);
+    // The public numbers in contact.ts are the only phone numbers allowed.
+    const publicNumbers = [whatsapp, phone].filter(Boolean).flatMap((n) => [n, n.replace(/^234(\d{3})(\d{3})(\d{4})$/, "234 $1 $2 $3")]);
+    for (const file of text) {
+      const words = publicNumbers.reduce((t, n) => t.replaceAll(n, ""), readText(dist, file));
+      for (const pattern of forbidden) assert.doesNotMatch(words, pattern, file);
+      assert.doesNotMatch(words, /buy from us/i, file);
+    }
   });
   test("every page has its own title and description, one h1, and a sitemap entry", () => {
     const seen = new Set();
@@ -36,7 +48,7 @@ describe("files", () => {
       const html = readText(dist, page === "/" ? "index.html" : `${page.slice(1)}.html`);
       for (const [, link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
         const url = new URL(link, `https://blackloam.org${page}`);
-        if (url.origin !== "https://blackloam.org") { assert.equal(url.protocol, "mailto:", `${link} on ${page}`); continue; }
+        if (url.origin !== "https://blackloam.org") { assert.ok(socials.includes(link) || allowed.some((a) => a.test(link)), `${link} on ${page}`); continue; }
         const target = url.pathname === "/" ? "/index.html" : url.pathname;
         assert.ok(existsSync(join(dist, target.slice(1))) && target !== "/log" || existsSync(join(dist, `${target.slice(1)}.html`)), `${link} on ${page}`);
         if (url.hash) assert.ok(html.includes(`id="${url.hash.slice(1)}"`), `${link} on ${page}`);

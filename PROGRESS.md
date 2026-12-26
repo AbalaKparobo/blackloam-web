@@ -10,3 +10,4 @@ Following `docs/build/WEBSITE-GUIDE.md`. Branch `daylight-site`. Nothing pushed.
 - [x] 6. Review at 390, 768 and 1280 px, against `docs/design/`
 
 All phases are done. What's left needs Kparobo: see `HANDOFF.md`.
+- [x] Contact page, following `docs/build/CONTACT-GUIDE.md`. Every channel except email is still empty.

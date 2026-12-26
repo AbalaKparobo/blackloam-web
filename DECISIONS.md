@@ -44,3 +44,12 @@ Choices made while building, and why. Newest phase last.
 - **The hero grows on very wide screens.** Above about 1,900 px the plant reached up behind the menu.
 - **The status table's heavy header line was missing** because of a CSS rule meant for the last row. Fixed to match the design.
 - **Milestones** go one, two, then four across. The design's rule left one alone on a second row at 768 px.
+
+## Contact page (`docs/build/CONTACT-GUIDE.md`)
+- **"Contact" replaces "Buy from us"** in the menu. This overrides the navigation line in `WEBSITE-GUIDE.md`.
+- **The footer address is plain text,** next to a new Contact link. The guide wants general `hello@` links to go to `/contact`, and an email address that opens a web page would be confusing.
+- **Terms of use** now says "Use our contact page" instead of linking the email address.
+- **The page description names only the channels that exist.** The supplied text promised WhatsApp and social media while both are empty.
+- **The policy date stays 26 December 2026,** because the privacy change was made that day.
+- **Public numbers in `contact.ts` are the only phone numbers** the "never publish" test allows on the site.
+- **Contact tests record where the form would go** instead of going there, so they never open WhatsApp or a mail app.

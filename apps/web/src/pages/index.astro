@@ -4,7 +4,6 @@ import Header from "../components/Header.astro";
 import FieldArt from "../components/FieldArt.astro";
 import PlotsColour from "../components/PlotsColour.astro";
 import StatusTable from "../components/StatusTable.astro";
-import { company } from "../content/site";
 import { farmState, latestEntry } from "../lib/farm";
 import { dayNumber, formatDay } from "../lib/dates";
 
@@ -55,7 +54,7 @@ const day = dayNumber(latest.data.date, farm.unit.startDate);
         <h2>Buying habanero in volume?</h2>
         <p class="intro">Tell us how much you need and where. We'll give you a harvest date once the seedlings are in the field, not before.</p>
       </div>
-      <a class="button" href={`mailto:${company.email}`}>Email {company.email}</a>
+      <a class="button" href="/contact">Contact us</a>
     </div>
   </section>
 </Base>

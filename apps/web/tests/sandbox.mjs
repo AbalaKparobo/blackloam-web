@@ -8,6 +8,12 @@ import { repoRoot, webRoot } from "../tools/paths.mjs";
 /** The marker for a missing value, split so `pnpm placeholders` doesn't list this file. */
 export const MISSING = "PLACE" + "HOLDER_REGISTERED_ADDRESS";
 
+/** The contact file with every channel empty except the ones given. */
+export const contactFile = (given = {}) => {
+  const empty = { whatsapp: null, phone: null, instagram: null, tiktok: null, x: null, youtube: null, facebook: null, linkedin: null };
+  return `import type { Channels } from "../lib/contact";\nexport const channels: Channels = ${JSON.stringify({ ...empty, ...given })};\n`;
+};
+
 /** Links a workspace's packages to the ones already installed. Build caches stay separate. */
 function linkPackages(root, workspace) {
   const from = join(repoRoot, workspace, "node_modules");
@@ -43,6 +49,7 @@ export function sandbox({ install = false, realContent = false } = {}) {
   if (!realContent) {
     for (const path of ["src/content/log", "src/content/reports", "src/content/papers", "public/reports", "report-pdfs.json"]) rmSync(join(web, path), { recursive: true, force: true });
     cpSync(join(webRoot, "tests/starter"), content, { recursive: true });
+    writeFileSync(join(content, "contact.ts"), contactFile());
     const site = join(content, "site.ts");
     writeFileSync(site, readFileSync(site, "utf8").replace(/address: ".*"/, `address: "${MISSING}, Asaba"`));
   }

@@ -122,6 +122,29 @@ open -t apps/web/src/content/reports/002.md
 ## Publish a field paper
 Papers are in `apps/web/src/content/papers`. `waiting` shows a card on `/reports`. To publish, write the paper under the second `---` line, set `status: published`, add `publishedOn`, run `pnpm verify`, then commit and push as above.
 
+## Change a contact channel
+1. Open the contact file. It's the only place for the WhatsApp number, phone number and social handles.
+   ```bash
+   open -t apps/web/src/content/contact.ts
+   ```
+2. Replace `null` with the value in quotes. Set it back to `null` to hide a channel.
+   - Numbers: digits only, with the country code. No `+`, spaces or leading 0. The WhatsApp number must be one a person answers, **not the farm agent's number**.
+   - Social accounts: the handle only, with no `@` or web address. For LinkedIn, use the name after `linkedin.com/company/`.
+3. Check it. A number or handle written wrongly fails the build. Then open http://localhost:4321/contact and click each link, because the build can't tell whether an account is yours.
+   ```bash
+   pnpm verify
+   pnpm dev
+   ```
+4. Publish it.
+   ```bash
+   git switch main && git pull
+   git add apps/web/src/content/contact.ts
+   git commit -m "Update contact channels"
+   git push origin main
+   ```
+
+The email address is in `apps/web/src/content/site.ts`.
+
 ## If the build fails
 Each message names the file and says how to fix it. The live site keeps its last good version until a build passes.
 

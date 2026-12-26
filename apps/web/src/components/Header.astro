@@ -1,12 +1,12 @@
 ---
 import { smallMarkSvg } from "@blackloam/brand/marks";
-import { company } from "../content/site";
 interface Props { heart?: string }
 const { heart } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, "");
 const links = [
   { href: "/log", label: "Farm log" },
   { href: "/reports", label: "Reports" },
+  { href: "/contact", label: "Contact" },
 ];
 const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 ---
@@ -14,7 +14,6 @@ const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "
   <a class="brand" href="/" aria-label="Blackloam Farms, home"><Fragment set:html={smallMarkSvg({ heart })} /><span>BLACKLOAM</span></a>
   <nav aria-label="Main">
     {links.map((l) => <a href={l.href} aria-current={here(l.href)}>{l.label}</a>)}
-    <a href={`mailto:${company.email}`}>Buy from us</a>
   </nav>
 </header>
 

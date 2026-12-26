@@ -1,10 +1,17 @@
 ---
+import { channels } from "../content/contact";
 import { company } from "../content/site";
+import { checkChannels, socialLinks } from "../lib/contact";
+
+checkChannels(channels);
+const socials = socialLinks(channels);
 ---
 <footer>
   <div class="wrap grid">
-    <p><strong>{company.legalName}</strong><br />RC {company.rcNumber}<br />{company.address}<br /><a href={`mailto:${company.email}`}>{company.email}</a></p>
-    <nav aria-label="Legal">
+    <p><strong>{company.legalName}</strong><br />RC {company.rcNumber}<br />{company.address}<br />{company.email}</p>
+    <nav aria-label="Footer">
+      <a href="/contact">Contact</a>
+      {socials.map((s) => <a href={s.href} rel="me noopener">{s.name}</a>)}
       <a href="/privacy">Privacy policy</a>
       <a href="/terms">Terms of use</a>
       <a href="/data-deletion">Data deletion</a>

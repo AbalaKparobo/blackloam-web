@@ -1,0 +1,138 @@
+---
+import Base from "../layouts/Base.astro";
+import { company } from "../content/site";
+import { channels } from "../content/contact";
+import { checkChannels, emailLink, showNumber, socialLinks, whatsappLink } from "../lib/contact";
+
+checkChannels(channels);
+const socials = socialLinks(channels);
+const { whatsapp, phone } = channels;
+// Only name the ways to reach us that exist.
+const ways = [whatsapp && "on WhatsApp", "by email", phone && "by phone", socials.length > 0 && "on social media"].filter(Boolean);
+const reach = new Intl.ListFormat("en-GB", { type: "disjunction" }).format(ways as string[]);
+const topics = ["Buying from the farm", "Supplying the farm", "Working together", "Something else"];
+---
+<Base
+  title="Contact | Blackloam Farms"
+  description={`Buy from Blackloam Farms, supply us or ask a question. Reach us ${reach}.`}
+  headerColour="var(--bl-yolk)"
+>
+  <section class="top">
+    <div class="wrap">
+      <h1>Talk to us.</h1>
+      <p>Buying peppers, supplying the farm, or just curious? Pick whatever's easiest for you.</p>
+      <div class="buttons">
+        {whatsapp && <a class="button" href={whatsappLink(whatsapp, "Hello Blackloam, ")}>Chat on WhatsApp</a>}
+        <a class="button" href={emailLink(company.email, "Hello Blackloam", "")}>Email us</a>
+        {phone && <a class="button" href={`tel:+${phone}`}>Call us</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <form id="enquiry" data-email={company.email} data-whatsapp={whatsapp} hidden>
+        <h2>Write it here</h2>
+        <p class="note">We'll turn this into a message for you. You check it in your own app and press send.</p>
+        <fieldset>
+          <legend>What's it about?</legend>
+          {topics.map((t, i) => <label class="pick"><input type="radio" name="topic" value={t} checked={i === 0} /><span>{t}</span></label>)}
+        </fieldset>
+        <label>Your name<input name="name" autocomplete="name" maxlength="80" required /></label>
+        <div class="pair" data-buying>
+          <label>How much do you need? <small>Optional</small><input name="quantity" maxlength="60" placeholder="50 kg a week" /></label>
+          <label>Where should it go? <small>Optional</small><input name="place" maxlength="80" placeholder="Town or market" /></label>
+        </div>
+        <label>Your message<textarea name="message" rows="5" maxlength="1200" required></textarea></label>
+        <div class="buttons">
+          {whatsapp && <button class="button" type="submit" value="whatsapp">Continue on WhatsApp</button>}
+          <button class="button" type="submit" value="email">Continue by email</button>
+        </div>
+        <p class="after" role="status"></p>
+      </form>
+
+      <aside>
+        <h2>Find us</h2>
+        <dl>
+          {whatsapp && <div><dt>WhatsApp</dt><dd><a href={whatsappLink(whatsapp, "Hello Blackloam, ")}>{showNumber(whatsapp)}</a></dd></div>}
+          <div><dt>Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+          {phone && <div><dt>Phone</dt><dd><a href={`tel:+${phone}`}>{showNumber(phone)}</a></dd></div>}
+          {socials.map((s) => <div><dt>{s.name}</dt><dd><a href={s.href} rel="me noopener">{s.handle}</a></dd></div>)}
+          <div><dt>Farm</dt><dd>{company.location}, Nigeria. Please message before you visit.</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { emailLink, whatsappLink, writeEnquiry } from "../lib/contact";
+
+  const form = document.querySelector<HTMLFormElement>("#enquiry");
+  if (form) {
+    form.hidden = false; // the form needs JavaScript; without it, the direct links still work
+    const buying = form.querySelector<HTMLElement>("[data-buying]")!;
+    const status = form.querySelector<HTMLElement>("[role=status]")!;
+    const isBuying = () => new FormData(form).get("topic") === "Buying from the farm";
+    const sync = () => { buying.hidden = !isBuying(); };
+    form.addEventListener("change", sync);
+    sync();
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      for (const name of ["name", "message"]) {
+        const field = form.elements.namedItem(name) as HTMLInputElement;
+        field.value = field.value.trim();
+      }
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const get = (key: string) => String(data.get(key) ?? "");
+      const { subject, body } = writeEnquiry({
+        topic: get("topic"), name: get("name"), message: get("message"),
+        quantity: isBuying() ? get("quantity") : "", place: isBuying() ? get("place") : "",
+      });
+      const byWhatsapp = (event.submitter as HTMLButtonElement | null)?.value === "whatsapp" && form.dataset.whatsapp;
+      status.textContent = byWhatsapp
+        ? "Opening WhatsApp. Your message isn't sent until you press send there."
+        : `Opening your email app. If nothing opens, write to ${form.dataset.email}.`;
+      window.location.href = byWhatsapp ? whatsappLink(form.dataset.whatsapp!, body) : emailLink(form.dataset.email!, subject, body);
+    });
+  }
+</script>
+
+<style>
+  .top { background: var(--bl-yolk); padding-block: 2rem 4rem; }
+  .top p { max-width: 34rem; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .two { display: grid; gap: 4rem 5rem; }
+  @media (min-width: 60rem) { .two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+  form[hidden], [data-buying][hidden] { display: none; }
+  form { display: grid; gap: 1.5rem; align-content: start; }
+  .note { max-width: 34rem; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  legend, form > label, .pair label { font-weight: 700; }
+  legend { padding: 0; margin-bottom: 0.6rem; }
+  small { font-size: 0.9375rem; font-weight: 400; color: var(--bl-ink-muted); }
+  input:not([type="radio"]), textarea {
+    display: block; width: 100%; margin-top: 0.4rem; padding: 0.75rem 0.9rem; min-height: 48px;
+    font: inherit; font-weight: 400; color: inherit; background: var(--bl-white); border: 2px solid var(--bl-loam); border-radius: 4px;
+  }
+  textarea { resize: vertical; }
+  ::placeholder { color: var(--bl-ink-muted); opacity: 1; }
+  .pick { position: relative; display: inline-flex; }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pick span { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 2px solid var(--bl-loam); border-radius: 4px; }
+  .pick input:checked + span { background: var(--bl-leaf); border-color: var(--bl-leaf); color: var(--bl-white); }
+  .pick input:focus-visible + span { outline: 3px solid var(--bl-loam); outline-offset: 3px; }
+  .pair { display: grid; gap: 1.5rem; }
+  @media (min-width: 40rem) { .pair { grid-template-columns: 1fr 1fr; align-items: end; } }
+  form .buttons { margin-top: 0; }
+  .after:empty { display: none; }
+  aside { background: var(--bl-sky); padding: clamp(1.5rem, 4vw, 2.5rem); align-self: start; }
+  dl { margin: 1.5rem 0 0; }
+  dl div { padding-block: 0.9rem; border-top: 2px solid var(--bl-loam); }
+  dt { font-weight: 700; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  dd a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.1875rem; }
+</style>
