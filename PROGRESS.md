@@ -1,0 +1,10 @@
+# Progress
+
+Following `docs/build/WEBSITE-GUIDE.md`. Branch `daylight-site`. Nothing pushed.
+
+- [x] 1. Check the start: install, check and build all passed with no fixes needed.
+- [ ] 2. Log
+- [ ] 3. Reports and papers
+- [ ] 4. Commands and checks
+- [ ] 5. Finish: RSS, sitemap, share images, tests, documents
+- [ ] 6. Review at 390, 768 and 1280 px
