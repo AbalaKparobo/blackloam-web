@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDay } from "../lib/dates";
+interface Props { items: CollectionEntry<"reports">["data"]["corrections"] }
+const { items } = Astro.props;
+---
+<section class="corrections">
+  <div class="wrap">
+    {items.length === 0 ? (
+      <p><strong>Corrections to this report:</strong> none. If we get a number wrong, we'll show the old one, the new one and why it changed.</p>
+    ) : (
+      <h2>Corrections to this report</h2>
+      <ul>
+        {items.map((c) => (
+          <li>
+            <strong>{c.what}</strong>
+            <dl>
+              <div><dt>Old</dt><dd><del>{c.was}</del></dd></div>
+              <div><dt>New</dt><dd><ins>{c.now}</ins></dd></div>
+              <div><dt>Corrected</dt><dd><time datetime={c.date}>{formatDay(c.date)}</time></dd></div>
+              <div><dt>Why</dt><dd>{c.why}</dd></div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
+<style>
+  /* Sits directly on the footer and reads as part of it. */
+  .corrections { background: var(--bl-loam); color: var(--bl-bone); padding-block: 2.5rem 0; font-size: 1rem; overflow-wrap: anywhere; }
+  .wrap::after { content: ""; display: block; margin-top: 2.5rem; border-bottom: 1px solid var(--bl-ink-muted); }
+  h2 { font-size: 1.75rem; }
+  ul { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+  dl { margin: 0.5rem 0 0; display: grid; gap: 0.25rem; }
+  dl div { display: flex; gap: 1rem; }
+  dt { flex: 0 0 6rem; font-weight: 600; }
+  dd { margin: 0; }
+  ins { text-decoration: none; font-weight: 700; }
+  @media print {
+    .corrections { background: none; color: var(--bl-loam); padding-top: 1.5rem; }
+    .wrap::after { margin-top: 1.5rem; }
+  }
+</style>

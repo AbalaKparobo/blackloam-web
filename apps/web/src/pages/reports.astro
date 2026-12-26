@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import Draft from "../components/Draft.astro";
+import Papers from "../components/Papers.astro";
+import { latestReport, reportList } from "../lib/farm";
+import { monthName } from "../lib/dates";
+
+const reports = await reportList();
+const latest = await latestReport();
+---
+<Base title="Reports | Blackloam Farms" description="A report for every month at Blackloam: what we planned, what happened, what we spent, owe and earned. Field papers too."
+  headerColour="var(--bl-habanero)" headerHeart="var(--bl-white)">
+  <section class="top">
+    <div class="wrap">
+      <h1>Reports</h1>
+      <p>One for every month: what we planned, what happened and the money, good month or bad.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Monthly reports</h2>
+      {!latest && <p class="none">Report 001 is being prepared.</p>}
+      {reports.length > 0 && (
+        <ul>
+          {reports.map(({ data: r }) => (
+            <li>
+              <p class="which">Report {r.number}, {monthName(r.month, true)} <Draft status={r.status} /></p>
+              <h3><a href={`/reports/${r.number}`}>{r.headline}</a></h3>
+              <p>{r.summary}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <Papers />
+</Base>
+<style>
+  .top { background: var(--bl-habanero); padding-block: 2.25rem 4rem; }
+  .top p { margin-top: 1.5rem; max-width: 38rem; font-size: 1.25rem; line-height: 1.45; font-weight: 600; }
+  .none { margin-top: 1.25rem; font-size: 1.25rem; }
+  ul { list-style: none; margin: 2rem 0 0; padding: 0; }
+  li { padding-block: 1.75rem; border-top: 3px solid var(--bl-loam); }
+  li p { max-width: var(--bl-measure); }
+  .which { font-weight: 700; }
+  h3 { margin-block: 0.25rem 0.5rem; font-size: 1.75rem; line-height: 1.15; font-weight: 850; }
+  h3 a { display: inline-block; padding-block: 0.375rem; }
+</style>

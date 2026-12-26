@@ -4,12 +4,13 @@ import Draft from "../components/Draft.astro";
 import LogEntry from "../components/LogEntry.astro";
 import Milestones from "../components/Milestones.astro";
 import OpenProblems from "../components/OpenProblems.astro";
-import { farmState, latestEntry, logEntries } from "../lib/farm";
+import { farmState, latestEntry, latestReport, logEntries } from "../lib/farm";
 import { dayNumber, formatDay } from "../lib/dates";
 
 const farm = await farmState();
 const entries = await logEntries();
 const latest = await latestEntry();
+const report = await latestReport();
 const last = latest.data.date;
 const day = dayNumber(last, farm.unit.startDate);
 ---
@@ -47,8 +48,10 @@ const day = dayNumber(last, farm.unit.startDate);
 
   <section class="month">
     <div class="wrap row">
-      <h2>The full month, money included</h2>
-      <a class="button" href="/reports">See the reports</a>
+      <h2>{report ? "The full month, money included" : "Report 001 is being prepared"}</h2>
+      {report
+        ? <a class="button" href={`/reports/${report.data.number}`}>Read Report {report.data.number}</a>
+        : <a class="button" href="/reports">See the reports page</a>}
     </div>
   </section>
 </Base>

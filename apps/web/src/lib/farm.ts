@@ -28,3 +28,25 @@ export function entryDay(entry: CollectionEntry<"log">, farm: FarmState): number
   if (unit !== farm.unit.id || date < farm.unit.startDate) return undefined;
   return dayNumber(date, farm.unit.startDate);
 }
+
+/** Reports, newest first. Drafts show only in `pnpm dev`. */
+export async function reportList() {
+  const reports = await getCollection("reports", (r) => import.meta.env.DEV || r.data.status === "published");
+  return reports.sort((a, b) => b.data.number.localeCompare(a.data.number));
+}
+
+/** The newest published report, or undefined while the first is being prepared. */
+export async function latestReport() {
+  return (await reportList()).find((r) => r.data.status === "published");
+}
+
+/** Field papers, in number order. Waiting papers are cards without a page. */
+export async function paperList() {
+  const papers = await getCollection("papers", (p) => import.meta.env.DEV || p.data.status !== "draft");
+  return papers.sort((a, b) => a.data.number.localeCompare(b.data.number));
+}
+
+/** Papers with their own page. */
+export async function paperPages() {
+  return (await paperList()).filter((p) => p.data.status !== "waiting");
+}

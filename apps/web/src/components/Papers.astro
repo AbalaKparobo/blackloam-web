@@ -1,0 +1,24 @@
+---
+import PaperCard from "./PaperCard.astro";
+import { paperList } from "../lib/farm";
+const papers = await paperList();
+---
+{papers.length > 0 && (
+  <section class="band papers">
+    <div class="wrap columns">
+      <div>
+        <h2>Field papers</h2>
+        <p>One question, tested on our own farm. You get the method, the raw counts and what we'd do differently.</p>
+      </div>
+      <div class="cards">{papers.map((paper) => <PaperCard paper={paper} />)}</div>
+    </div>
+  </section>
+)}
+<style>
+  .papers { background: var(--bl-sky); }
+  .columns { display: grid; gap: 2rem 4.5rem; }
+  p { margin-top: 1rem; max-width: 25rem; }
+  .cards { display: grid; gap: 1.5rem; }
+  @media (min-width: 60rem) { .columns { grid-template-columns: 2fr 3.3fr; } }
+  @media print { .papers { display: none; } }
+</style>

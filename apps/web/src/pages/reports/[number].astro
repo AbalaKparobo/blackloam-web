@@ -1,0 +1,85 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Corrections from "../../components/Corrections.astro";
+import MoneyTable from "../../components/MoneyTable.astro";
+import Papers from "../../components/Papers.astro";
+import ReportResults from "../../components/ReportResults.astro";
+import { reportList } from "../../lib/farm";
+import { formatDay, monthName, nextMonth } from "../../lib/dates";
+
+export async function getStaticPaths() {
+  return (await reportList()).map((report) => ({ params: { number: report.data.number }, props: { report } }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { report } = Astro.props;
+const r = report.data;
+const draft = r.status === "draft";
+const month = monthName(r.month, true);
+const following = String(Number(r.number) + 1).padStart(3, "0");
+const { Content } = await render(report);
+---
+<Base title={`Report ${r.number}, ${month} | Blackloam Farms`} description={r.summary}
+  headerColour="var(--bl-habanero)" headerHeart="var(--bl-white)">
+  <section class="top">
+    <div class="wrap">
+      <p class="which">Report {r.number}, {month}{draft && " (draft)"}</p>
+      <h1>{r.headline}</h1>
+      <p class="summary">{r.summary}</p>
+      {r.publishedOn && <p class="published">Published <time datetime={r.publishedOn}>{formatDay(r.publishedOn)}</time></p>}
+      {!draft && <a class="button" href={`/reports/${r.number}.pdf`}>Download the PDF</a>}
+    </div>
+  </section>
+
+  <section class="results">
+    <div class="wrap">
+      <h2>What we planned and what happened</h2>
+      <ReportResults results={r.results} />
+      {report.body?.trim() && <div class="words"><Content /></div>}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap columns">
+      <div class="money">
+        <h2>The money</h2>
+        <MoneyTable money={r.money} />
+      </div>
+      <div class="next">
+        <h2>What {monthName(nextMonth(r.month))} must deliver</h2>
+        <ul>{r.next.map((job) => <li>{job}</li>)}</ul>
+        <p>We'll mark each one done, late or missed in Report {following}.</p>
+      </div>
+    </div>
+  </section>
+
+  <Papers />
+  <Corrections items={r.corrections} />
+</Base>
+<style>
+  .top { background: var(--bl-habanero); padding-block: 2.25rem 4rem; }
+  .which { font-size: 1.25rem; font-weight: 700; }
+  h1 { margin-top: 0.75rem; max-width: 62.5rem; font-stretch: 115%; font-size: clamp(2.5rem, 7vw, 5.5rem); overflow-wrap: break-word; }
+  .summary { margin-top: 1.75rem; max-width: 38.75rem; font-size: 1.25rem; line-height: 1.45; font-weight: 600; }
+  .published { margin-top: 1rem; }
+  .button { margin-top: 1.75rem; }
+  .top .button:hover { background: var(--bl-white); color: var(--bl-loam); }
+  h2 { margin-bottom: 1.75rem; }
+  .results { padding-top: var(--bl-section); }
+  .words { margin-top: 2rem; max-width: var(--bl-measure); }
+  .words :global(p + p) { margin-top: 1rem; }
+  .columns { display: grid; gap: 3.5rem 4.5rem; }
+  .columns > * { min-width: 0; }
+  @media (min-width: 60rem) { .columns { grid-template-columns: 1fr 1fr; } }
+  ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.875rem; font-size: 1.125rem; }
+  .next p { margin-top: 1.75rem; }
+  @media print {
+    .top { padding-block: 1rem 2rem; }
+    h1 { font-size: 34pt; }
+    .button { display: none; }
+    .results { padding-top: 1.75rem; }
+    .columns { grid-template-columns: 1fr; gap: 1.75rem; }
+    .money, .next { break-inside: avoid; }
+  }
+</style>

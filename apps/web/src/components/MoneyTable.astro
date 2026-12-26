@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDay } from "../lib/dates";
+import { naira } from "../lib/money";
+interface Props { money: CollectionEntry<"reports">["data"]["money"] }
+const { asOf, spent, owed, earned } = Astro.props.money;
+// A published report can't have a blank amount, so this only ever shows on drafts in `pnpm dev`.
+const show = (amount: number | null) => (amount === null ? "Not filled in yet" : naira(amount));
+---
+<table>
+  <thead><tr><th scope="col">To {formatDay(asOf)}</th><th scope="col">Naira</th></tr></thead>
+  <tbody>
+    {spent.map((line) => <tr><th scope="row">{line.label}</th><td>{show(line.amount)}</td></tr>)}
+    <tr><th scope="row">Money we owe</th><td>{show(owed)}</td></tr>
+    <tr class="earned"><th scope="row">Money earned</th><td>{show(earned)}</td></tr>
+  </tbody>
+</table>
+<style>
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: 0.875rem 0.75rem 0.875rem 0; border-bottom: 1px solid var(--bl-line); }
+  thead th { padding-top: 0; border-bottom: 3px solid var(--bl-loam); }
+  tbody th { font-weight: 500; }
+  tr > :last-child { padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .earned > * { font-weight: 800; }
+  tr { break-inside: avoid; }
+</style>

@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Draft from "./Draft.astro";
+import { formatDay } from "../lib/dates";
+interface Props { paper: CollectionEntry<"papers"> }
+const { number, question, summary, status, publishedOn } = Astro.props.paper.data;
+const state = status === "waiting" ? ", waiting for data" : publishedOn ? `, ${formatDay(publishedOn)}` : "";
+---
+<article>
+  <p class="state">Paper {number}{state} <Draft status={status} /></p>
+  <h3>{status === "waiting" ? question : <a href={`/papers/${number}`}>{question}</a>}</h3>
+  <p class="summary">{summary}</p>
+</article>
+<style>
+  article { background: var(--bl-white); padding: 2rem; }
+  .state { font-weight: 700; color: var(--bl-leaf); }
+  h3 { margin-top: 0.5rem; font-size: 1.75rem; line-height: 1.15; font-weight: 850; }
+  .summary { margin-top: 0.875rem; }
+</style>

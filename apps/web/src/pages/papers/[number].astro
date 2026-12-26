@@ -1,0 +1,45 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Draft from "../../components/Draft.astro";
+import { paperPages } from "../../lib/farm";
+import { formatDay } from "../../lib/dates";
+
+export async function getStaticPaths() {
+  return (await paperPages()).map((paper) => ({ params: { number: paper.data.number }, props: { paper } }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { paper } = Astro.props;
+const p = paper.data;
+const { Content } = await render(paper);
+---
+<Base title={`Paper ${p.number}: ${p.question} | Blackloam Farms`} description={p.summary}>
+  <article>
+    <div class="top">
+      <div class="wrap">
+        <p class="which">Field paper {p.number}{p.publishedOn && <>, <time datetime={p.publishedOn}>{formatDay(p.publishedOn)}</time></>} <Draft status={p.status} /></p>
+        <h1>{p.question}</h1>
+        <p class="summary">{p.summary}</p>
+      </div>
+    </div>
+    <div class="wrap body"><Content /></div>
+  </article>
+  <p class="wrap back"><a href="/reports">All reports and field papers</a></p>
+</Base>
+<style>
+  .top { background: var(--bl-sky); padding-block: 2.25rem 3.5rem; }
+  .which { font-size: 1.25rem; font-weight: 700; }
+  h1 { margin-top: 0.75rem; max-width: 62rem; font-size: clamp(2.25rem, 6vw, 4.5rem); overflow-wrap: break-word; }
+  .summary { margin-top: 1.75rem; max-width: 38.75rem; font-size: 1.25rem; line-height: 1.45; font-weight: 500; }
+  .body { padding-block: 2rem 3rem; overflow-wrap: break-word; }
+  .body > :global(*) { max-width: var(--bl-measure); }
+  .body :global(h2) { margin-top: 2.5rem; font-size: 1.75rem; }
+  .body :global(h3) { margin-top: 2rem; }
+  .body :global(p), .body :global(ul), .body :global(ol) { margin-block: 1rem 0; }
+  .body :global(table) { width: 100%; max-width: none; margin-top: 1.5rem; border-collapse: collapse; text-align: left; }
+  .body :global(th), .body :global(td) { padding: 0.75rem 0.75rem 0.75rem 0; border-bottom: 1px solid var(--bl-line); overflow-wrap: anywhere; }
+  .body :global(thead th) { border-bottom: 3px solid var(--bl-loam); }
+  .back { padding-bottom: 4.5rem; }
+  .back a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

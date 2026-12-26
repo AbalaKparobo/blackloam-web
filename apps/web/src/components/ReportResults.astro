@@ -1,0 +1,34 @@
+---
+interface Props { results: { job: string; plan: string; happened: string; result: keyof typeof labels }[] }
+const labels = { done: ["Done", "ok"], late: ["Late", "wait"], missed: ["Missed", "missed"] } as const;
+const { results } = Astro.props;
+---
+<table>
+  <thead><tr><th scope="col">Job</th><th scope="col">Plan</th><th scope="col">What happened</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    {results.map((r) => (
+      <tr>
+        <th scope="row">{r.job}</th>
+        <td data-label="Plan">{r.plan}</td>
+        <td data-label="What happened">{r.happened}</td>
+        <td class="result"><span class="tag" style={`background: var(--bl-${labels[r.result][1]})`}>{labels[r.result][0]}</span></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+<style>
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  thead th { padding: 0 0.75rem 0.75rem 0; border-bottom: 3px solid var(--bl-loam); }
+  tbody th, td { padding: 1rem 0.75rem 1rem 0; border-bottom: 1px solid var(--bl-line); }
+  .result { padding-right: 0; }
+  tr { break-inside: avoid; }
+  @media screen and (max-width: 43.75rem) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; padding-block: 1rem; border-bottom: 1px solid var(--bl-line); }
+    tbody tr:first-child { border-top: 3px solid var(--bl-loam); }
+    tbody th, td { padding: 0; border: 0; }
+    td[data-label] { grid-column: 1 / -1; }
+    td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
+    .result { grid-column: 2; grid-row: 1; }
+  }
+</style>
